@@ -1,0 +1,12 @@
+{
+  "arch": "densenet121",
+  "class_names": [
+    "TD",
+    "TS",
+    "STS",
+    "TY"
+  ],
+  "img_size": 224,
+  "val_accuracy_head": 0.5843529105186462,
+  "val_accuracy_finetune": 0.631047248840332
+}

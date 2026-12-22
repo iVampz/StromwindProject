@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+/* ===== COMPONENTS (ใช้ร่วมกับ mockup) ===== */
+:root{--ink:#F3EEE8;--mut:#D6CCC1;--acc:#7DD3FC;--edge:rgba(255,240,225,.18)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{from{width:0}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(125,211,252,.45)}to{box-shadow:0 0 0 14px rgba(125,211,252,0)}}
+
+/* เลเยอร์กระจก: g1 = ฐานลึก (แถบข้าง) · g2 = การ์ด · g3 = จุดโฟกัส (ผลทำนาย) */
+.g1{background:rgba(18,15,12,.42);-webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%);border:1px solid rgba(255,240,225,.10);border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.g2,[class*="st-key-card-"]{background:linear-gradient(145deg,rgba(255,240,225,.13),rgba(18,15,12,.64) 55%);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--edge);border-top-color:rgba(255,240,225,.36);border-radius:18px;box-shadow:0 10px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:up .5s ease-out}
+.g2,[class*="st-key-card-"]{padding:20px 22px}
+.g2:hover,[class*="st-key-card-"]:hover{transform:translateY(-3px);border-color:rgba(255,240,225,.34);box-shadow:0 16px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.g3{--tone:#FB923C;position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 30%,transparent),rgba(18,15,12,.62) 62%);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);border-radius:22px;padding:24px 26px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 44px -10px var(--tone),inset 0 1px 0 rgba(255,255,255,.24);animation:up .5s ease-out}
+.g3>*{position:relative;z-index:1}
+.g3::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;opacity:.35;pointer-events:none;animation:spin 90s linear infinite;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M59.0%2050.0L60.3%2052.5L61.1%2055.0L61.4%2057.7L61.1%2060.6L60.2%2063.5L58.8%2066.3L56.8%2068.9L54.3%2071.2L51.3%2073.2L47.8%2074.7L44.0%2075.7L40.0%2076.1L35.8%2075.9L31.5%2075.1L27.2%2073.5L23.1%2071.3L19.2%2068.4L15.6%2064.9L12.4%2060.8L9.8%2056.2L7.8%2051.1L6.4%2045.6L5.7%2039.9L5.8%2033.9%22%2F%3E%3Cpath%20d%3D%22M54.5%2057.8L53.0%2060.1L51.2%2062.1L49.0%2063.7L46.4%2064.9L43.5%2065.6L40.3%2065.8L37.0%2065.3L33.7%2064.3L30.5%2062.7L27.5%2060.5L24.7%2057.7L22.3%2054.4L20.4%2050.6L19.0%2046.5L18.2%2042.0L18.1%2037.3L18.6%2032.5L19.9%2027.6L21.9%2022.9L24.6%2018.3L27.9%2014.0L32.0%2010.0L36.6%206.6L41.8%203.7%22%2F%3E%3Cpath%20d%3D%22M45.5%2057.8L42.7%2057.7L40.1%2057.1L37.6%2056.0L35.3%2054.3L33.2%2052.1L31.5%2049.5L30.2%2046.5L29.5%2043.1L29.3%2039.5L29.7%2035.7L30.7%2032.0L32.4%2028.3L34.7%2024.7L37.6%2021.4L41.0%2018.5L45.0%2016.0L49.5%2014.1L54.3%2012.7L59.4%2012.1L64.8%2012.1L70.2%2012.9L75.6%2014.4L80.9%2016.7L86.0%2019.8%22%2F%3E%3Cpath%20d%3D%22M41.0%2050.0L39.7%2047.5L38.9%2045.0L38.6%2042.3L38.9%2039.4L39.8%2036.5L41.2%2033.7L43.2%2031.1L45.7%2028.8L48.7%2026.8L52.2%2025.3L56.0%2024.3L60.0%2023.9L64.2%2024.1L68.5%2024.9L72.8%2026.5L76.9%2028.7L80.8%2031.6L84.4%2035.1L87.6%2039.2L90.2%2043.8L92.2%2048.9L93.6%2054.4L94.3%2060.1L94.2%2066.1%22%2F%3E%3Cpath%20d%3D%22M45.5%2042.2L47.0%2039.9L48.8%2037.9L51.0%2036.3L53.6%2035.1L56.5%2034.4L59.7%2034.2L63.0%2034.7L66.3%2035.7L69.5%2037.3L72.5%2039.5L75.3%2042.3L77.7%2045.6L79.6%2049.4L81.0%2053.5L81.8%2058.0L81.9%2062.7L81.4%2067.5L80.1%2072.4L78.1%2077.1L75.4%2081.7L72.1%2086.0L68.0%2090.0L63.4%2093.4L58.2%2096.3%22%2F%3E%3Cpath%20d%3D%22M54.5%2042.2L57.3%2042.3L59.9%2042.9L62.4%2044.0L64.7%2045.7L66.8%2047.9L68.5%2050.5L69.8%2053.5L70.5%2056.9L70.7%2060.5L70.3%2064.3L69.3%2068.0L67.6%2071.7L65.3%2075.3L62.4%2078.6L59.0%2081.5L55.0%2084.0L50.5%2085.9L45.7%2087.3L40.6%2087.9L35.2%2087.9L29.8%2087.1L24.4%2085.6L19.1%2083.3L14.0%2080.2%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.hero{display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.hero h2{margin:10px 0 6px;font-size:2.2rem;font-weight:700;padding:0;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero p{margin:0;color:var(--mut);font-size:.92rem}
+.conf{text-align:right;min-width:150px}
+.conf b{display:block;font-size:3rem;line-height:1;color:var(--tone)}
+.conf small{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:600}
+
+/* หัวเว็บ */
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.logo{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(125,211,252,.14);border:1px solid rgba(125,211,252,.5);box-shadow:0 0 24px rgba(125,211,252,.35);transition:box-shadow .3s}
+.logo svg{animation:spin 14s linear infinite}
+.topbar:hover .logo{box-shadow:0 0 36px rgba(125,211,252,.65)}
+.ttl{margin:0!important;padding:0!important;font-size:1.8rem!important;font-weight:700;background:linear-gradient(90deg,#fff,#FDE3C0 60%,#FDBA74);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+.sub{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.pill{margin-left:auto;display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--edge);font-size:.8rem;color:var(--mut);background:rgba(18,15,12,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .25s,color .25s,transform .25s}
+.pill:hover{border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+
+/* หัวข้อพร้อมไอคอน */
+.sh,.ctitle{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--mut);margin:0 0 12px;letter-spacing:.02em}
+.sh svg,.ctitle svg{color:var(--acc);flex:none;transition:transform .35s}
+.g2:hover .ctitle svg,[class*="st-key-card-"]:hover .ctitle svg{transform:rotate(-12deg) scale(1.18)}
+.n{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(125,211,252,.15);color:var(--acc);margin-bottom:12px;transition:background .3s,transform .3s}
+.g2:hover .n{background:rgba(125,211,252,.3);transform:scale(1.1) rotate(-8deg)}
+
+/* คำอธิบายระดับ + แถบความน่าจะเป็น */
+.lg{display:flex;align-items:center;gap:10px;font-size:.85rem;margin:8px 0;min-height:28px;transition:transform .2s}
+.lg svg{transition:transform .5s}
+.lg:hover{transform:translateX(4px)}
+.lg:hover svg{transform:rotate(180deg)}
+.bar-row{margin-bottom:14px;transition:transform .2s}
+.bar-row:hover{transform:translateX(3px)}
+.bar-head{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:6px}
+.bar-head span{display:inline-flex;align-items:center;gap:8px}
+.bar-row.top .bar-head{font-weight:700}
+.bar-track{height:10px;border-radius:99px;background:rgba(255,240,225,.14)}
+.bar-fill{height:10px;border-radius:99px;animation:grow .8s ease-out;transition:filter .2s,box-shadow .2s}
+.bar-row:hover .bar-fill{filter:brightness(1.25);box-shadow:0 0 12px var(--c)}
+
+/* ปุ่ม: ไอคอนสลับเมื่อชี้ */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;color:#0B1220;background:linear-gradient(135deg,#BAE6FD,#38BDF8);box-shadow:0 4px 14px rgba(56,189,248,.35);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(56,189,248,.6);filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.fld:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sw{position:relative;display:inline-block;width:18px;height:18px}
+.sw svg{position:absolute;inset:0;transition:opacity .25s,transform .3s}
+.sw .b{opacity:0;transform:rotate(-90deg) scale(.5)}
+.btn:hover .sw .a{opacity:0;transform:rotate(90deg) scale(.5)}
+.btn:hover .sw .b{opacity:1;transform:none}
+.fld{display:block;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:rgba(18,15,12,.55);color:var(--ink);padding:0 12px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.fld:hover{border-color:var(--acc);box-shadow:0 0 0 3px rgba(125,211,252,.18)}
+.dz{border:2px dashed rgba(125,211,252,.6);border-radius:18px;background:rgba(18,15,12,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .25s,background .25s}
+.dz:hover{border-color:#7DD3FC;background:rgba(18,15,12,.72);animation:ring 1.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ตารางเปรียบเทียบโมเดล */
+.cmp-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,240,225,.10);font-size:.9rem;transition:transform .2s}
+.cmp-row:first-of-type{border-top:0}
+.cmp-row:hover{transform:translateX(3px)}
+.cmp-row .m{display:inline-flex;align-items:center;gap:8px;flex:1;color:var(--mut)}
+.cmp-row .m svg{color:var(--acc)}
+.cmp-row b{font-weight:600}
+.verdict{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:600;margin-bottom:10px}
+
+/* ===== STREAMLIT ===== */
+html,body,[class*="css"]{font-family:'Prompt',sans-serif}
+.stApp{background:linear-gradient(180deg,rgba(10,12,16,.22) 0%,rgba(10,12,16,.48) 100%),__BG__ center 62%/cover no-repeat fixed;background-color:#1a1612;color:var(--ink)}
+[data-testid="stHeader"]{background:transparent}
+#MainMenu,footer{visibility:hidden}
+.block-container{max-width:1200px;padding-top:2rem}
+[data-testid="stSidebar"]>div:first-child{background:rgba(18,15,12,.42);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);border-right:1px solid rgba(255,240,225,.10)}
+[data-baseweb="select"]>div{background:rgba(18,15,12,.55);border:1px solid var(--edge);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+[data-baseweb="select"]>div:hover{border-color:var(--acc);box-shadow:0 0 0 3px rgba(125,211,252,.18)}
+[data-testid="stCheckbox"] label{transition:transform .2s}
+[data-testid="stCheckbox"] label:hover{transform:translateX(3px)}
+[data-testid="stFileUploaderDropzone"]{background:rgba(18,15,12,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:2px dashed rgba(125,211,252,.6);border-radius:18px;padding:28px;transition:border-color .25s,background .25s}
+[data-testid="stFileUploaderDropzone"]:hover{border-color:#7DD3FC;background:rgba(18,15,12,.72);animation:ring 1.2s ease-out infinite}
+[data-testid="stFileUploaderDropzone"] button{background:linear-gradient(135deg,#BAE6FD,#38BDF8)!important;color:#0B1220!important;border:0!important;border-radius:12px!important;min-height:44px;font-weight:600;box-shadow:0 4px 14px rgba(56,189,248,.35);transition:transform .2s,box-shadow .2s}
+[data-testid="stFileUploaderDropzone"] button:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(56,189,248,.6)}
+[data-testid="stFileUploaderDropzone"] button:active{transform:scale(.97)}
+[data-testid="stFileUploaderDropzone"] button::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
+[data-testid="stFileUploaderDropzone"] button:hover::before{transform:rotate(360deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/%3E%3C/svg%3E")}
+[data-testid="stImage"]{overflow:hidden;border-radius:12px}
+[data-testid="stImage"] img{transition:transform .5s ease}
+[data-testid="stImage"]:hover img{transform:scale(1.05)}

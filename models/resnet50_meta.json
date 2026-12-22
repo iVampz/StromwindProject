@@ -1,0 +1,12 @@
+{
+  "arch": "resnet50",
+  "class_names": [
+    "TD",
+    "TS",
+    "STS",
+    "TY"
+  ],
+  "img_size": 224,
+  "val_accuracy_head": 0.5980468988418579,
+  "val_accuracy_finetune": 0.6648333072662354
+}

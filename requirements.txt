@@ -1,0 +1,8 @@
+tensorflow>=2.16
+h5py
+numpy
+pandas
+pillow
+scikit-learn
+matplotlib
+streamlit
